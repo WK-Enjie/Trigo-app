@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrigMaster — Interactive Trigonometry Learning</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ SIDEBAR NAVIGATION ============ -->
+<nav id="sidebar">
+    <div class="sidebar-header">
+        <svg viewBox="0 0 40 40" width="36" height="36">
+            <polygon points="20,4 37,36 3,36" fill="none" stroke="#4FC3F7" stroke-width="2.5"/>
+            <circle cx="20" cy="4" r="3" fill="#FF7043"/>
+            <circle cx="37" cy="36" r="3" fill="#66BB6A"/>
+            <circle cx="3" cy="36" r="3" fill="#AB47BC"/>
+        </svg>
+        <div>
+            <h1>TrigMaster</h1>
+            <span class="badge">E-Math 4052</span>
+        </div>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-title">📚 O-Level Topics</div>
+        <a class="nav-link active" data-section="home"><span class="nav-icon">🏠</span>Home</a>
+        <a class="nav-link" data-section="pythagoras"><span class="nav-icon">📐</span>Pythagoras' Theorem</a>
+        <a class="nav-link" data-section="trigratios"><span class="nav-icon">📊</span>Trig Ratios (SOH CAH TOA)</a>
+        <a class="nav-link" data-section="sinerule"><span class="nav-icon">📏</span>Sine Rule</a>
+        <a class="nav-link" data-section="cosinerule"><span class="nav-icon">🔷</span>Cosine Rule</a>
+        <a class="nav-link" data-section="areatriangle"><span class="nav-icon">🔺</span>Area of Triangle</a>
+        <a class="nav-link" data-section="elevation"><span class="nav-icon">🏔️</span>Elevation &amp; Depression</a>
+        <a class="nav-link" data-section="bearings"><span class="nav-icon">🧭</span>Bearings</a>
+        <a class="nav-link" data-section="practice"><span class="nav-icon">✏️</span>Practice Problems</a>
+    </div>
+
+    <div class="nav-group">
+        <div class="nav-group-title">🚀 Beyond O-Level</div>
+        <a class="nav-link" data-section="unitcircle"><span class="nav-icon">⭕</span>Unit Circle</a>
+        <a class="nav-link" data-section="trigographs"><span class="nav-icon">📈</span>Trig Graphs</a>
+        <a class="nav-link" data-section="identities"><span class="nav-icon">🔗</span>Identities</a>
+    </div>
+</nav>
+
+<button id="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+<div id="overlay"></div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main id="main-content">
+
+    <!-- ========== HOME ========== -->
+    <section id="section-home" class="section active">
+        <div class="section-header">
+            <h2>Welcome to TrigMaster</h2>
+            <p>Your interactive guide to mastering Trigonometry for GCE O-Level E-Math (4052)</p>
+        </div>
+        <div class="home-grid">
+            <div class="feature-card" data-goto="pythagoras">
+                <div class="feature-icon">📐</div>
+                <h3>Pythagoras' Theorem</h3>
+                <p>Explore the relationship a² + b² = c² with interactive visual proofs.</p>
+                <span class="card-arrow">→</span>
+            </div>
+            <div class="feature-card" data-goto="trigratios">
+                <div class="feature-icon">📊</div>
+                <h3>Trig Ratios</h3>
+                <p>Master SOH CAH TOA with draggable right-angled triangles.</p>
+                <span class="card-arrow">→</span>
+            </div>
+            <div class="feature-card" data-goto="sinerule">
+                <div class="feature-icon">📏</div>
+                <h3>Sine Rule</h3>
+                <p>Understand a/sinA = b/sinB = c/sinC for any triangle.</p>
+                <span class="card-arrow">→</span>
+            </div>
+            <div class="feature-card" data-goto="cosinerule">
+                <div class="feature-icon">🔷</div>
+                <h3>Cosine Rule</h3>
+                <p>Generalise Pythagoras with a² = b² + c² − 2bc cos A.</p>
+                <span class="card-arrow">→</span>
+            </div>
+            <div class="feature-card" data-goto="areatriangle">
+                <div class="feature-icon">🔺</div>
+                <h3>Area of Triangle</h3>
+                <p>Calculate areas using ½ ab sin C with visual height.</p>
+                <span class="card-arrow">→</span>
+            </div>
+            <div class="feature-card" data-goto="elevation">
+                <div class="feature-icon">🏔️</div>
+                <h3>Elevation &amp; Depression</h3>
+                <p>Real-world trig with interactive angle scenarios.</p>
+                <span class="card-arrow">→</span>
+            </div>
+            <div class="feature-card" data-goto="bearings">
+                <div class="feature-icon">🧭</div>
+                <h3>Bearings</h3>
+                <p>Master 3-figure bearings, back bearings, and bearing problems with trig.</p>
+                <span class="card-arrow">→</span>
+            </div>
+        </div>
+        <div class="info-box">
+            <h3>💡 How to Use This App</h3>
+            <ul>
+                <li><strong>Drag</strong> triangle vertices on the canvases to see values update live</li>
+                <li><strong>Adjust</strong> sliders to change angles and distances</li>
+                <li><strong>Toggle</strong> visual aids like squares, height lines, and circles</li>
+                <li><strong>Practice</strong> with auto-generated problems and instant feedback</li>
+                <li>Topics marked <span class="beyond-tag">Beyond</span> extend past the 4052 syllabus</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========== PYTHAGORAS' THEOREM ========== -->
+    <section id="section-pythagoras" class="section">
+        <div class="section-header">
+            <h2>📐 Pythagoras' Theorem</h2>
+            <p>In any right-angled triangle, the square of the hypotenuse equals the sum of squares of the other two sides.</p>
+        </div>
+        <div class="formula-box">
+            <div class="formula" id="pyth-formula">a² + b² = c²</div>
+            <p>where <strong>c</strong> is the hypotenuse (opposite the right angle)</p>
+        </div>
+        <div class="interactive-area">
+            <div class="canvas-container">
+                <canvas id="pythagoras-canvas"></canvas>
+                <div class="canvas-hint">🖱️ Drag the <span style="color:#FF7043">●</span> orange or <span style="color:#66BB6A">●</span> green vertex</div>
+            </div>
+            <div class="controls-panel">
+                <h3>📊 Measurements</h3>
+                <div id="pyth-info" class="info-readout"></div>
+                <h3>⚙️ Options</h3>
+                <label class="toggle"><input type="checkbox" id="pyth-show-squares" checked><span class="toggle-label">Show area squares</span></label>
+                <label class="toggle"><input type="checkbox" id="pyth-show-labels" checked><span class="toggle-label">Show side lengths</span></label>
+                <div class="btn-row">
+                    <button class="btn" id="pyth-reset">Reset</button>
+                    <button class="btn btn-sec" id="pyth-345">3-4-5</button>
+                    <button class="btn btn-sec" id="pyth-51213">5-12-13</button>
+                </div>
+                <div class="key-facts">
+                    <h4>📝 Key Facts</h4>
+                    <ul>
+                        <li>Only for <strong>right-angled</strong> triangles</li>
+                        <li>Hypotenuse is always the <strong>longest</strong> side</li>
+                        <li>Common triples: (3,4,5), (5,12,13), (8,15,17), (7,24,25)</li>
+                        <li>Use to find <strong>distance</strong> in coordinate geometry</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRIG RATIOS ========== -->
+    <section id="section-trigratios" class="section">
+        <div class="section-header">
+            <h2>📊 Trigonometric Ratios (SOH CAH TOA)</h2>
+            <p>The three primary ratios relate an acute angle to the sides of a right-angled triangle.</p>
+        </div>
+        <div class="formula-box triple">
+            <div class="formula-item"><div class="formula">sin θ = O / H</div><p><b>S</b>OH</p></div>
+            <div class="formula-item"><div class="formula">cos θ = A / H</div><p><b>C</b>AH</p></div>
+            <div class="formula-item"><div class="formula">tan θ = O / A</div><p><b>T</b>OA</p></div>
+        </div>
+        <div class="interactive-area">
+            <div class="canvas-container">
+                <canvas id="trigratios-canvas"></canvas>
+                <div class="canvas-hint">🖱️ Drag vertex or use slider to change the angle</div>
+            </div>
+            <div class="controls-panel">
+                <h3>🎯 Angle</h3>
+                <div class="control-group">
+                    <label for="trig-angle-slider">θ = <span id="trig-angle-val">30</span>°</label>
+                    <input type="range" id="trig-angle-slider" min="5" max="85" value="30">
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-sec sa-btn" data-sa="30">30°</button>
+                    <button class="btn btn-sec sa-btn" data-sa="45">45°</button>
+                    <button class="btn btn-sec sa-btn" data-sa="60">60°</button>
+                </div>
+                <h3>📊 Ratio Values</h3>
+                <div id="trig-info" class="info-readout"></div>
+                <h3>📋 Special Angles</h3>
+                <table class="mini-table" id="special-table">
+                    <thead><tr><th>θ</th><th>sin</th><th>cos</th><th>tan</th></tr></thead>
+                    <tbody>
+                        <tr><td>30°</td><td>½</td><td>√3/2</td><td>1/√3</td></tr>
+                        <tr><td>45°</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+                        <tr><td>60°</td><td>√3/2</td><td>½</td><td>√3</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SINE RULE ========== -->
+    <section id="section-sinerule" class="section">
+        <div class="section-header">
+            <h2>📏 Sine Rule</h2>
+            <p>Relates sides to the sines of their opposite angles — works for <em>any</em> triangle.</p>
+        </div>
+        <div class="formula-box">
+            <div class="formula">a / sin A = b / sin B = c / sin C</div>
+            <p>Use when you know a side + its opposite angle, plus one more piece.</p>
+        </div>
+        <div class="interactive-area">
+            <div class="canvas-container">
+                <canvas id="sinerule-canvas"></canvas>
+                <div class="canvas-hint">🖱️ Drag any vertex to reshape the triangle</div>
+            </div>
+            <div class="controls-panel">
+                <h3>📊 Sine Rule Ratios</h3>
+                <div id="sine-info" class="info-readout"></div>
+                <h3>⚙️ Options</h3>
+                <label class="toggle"><input type="checkbox" id="sine-show-circumcircle"><span class="toggle-label">Show circumscribed circle</span></label>
+                <div class="btn-row"><button class="btn" id="sine-reset">Reset</button></div>
+                <div class="key-facts">
+                    <h4>📝 When to Use</h4>
+                    <ul>
+                        <li><strong>AAS / ASA</strong> — 2 angles + 1 side → find a side</li>
+                        <li><strong>SSA</strong> — 2 sides + non-included angle → find an angle</li>
+                        <li>⚠️ SSA may give <strong>ambiguous case</strong> (two possible triangles)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COSINE RULE ========== -->
+    <section id="section-cosinerule" class="section">
+        <div class="section-header">
+            <h2>🔷 Cosine Rule</h2>
+            <p>A generalisation of Pythagoras' Theorem that works for <em>any</em> triangle.</p>
+        </div>
+        <div class="formula-box">
+            <div class="formula">a² = b² + c² − 2bc cos A</div>
+            <p>Rearranged for angle: cos A = (b² + c² − a²) / (2bc)</p>
+        </div>
+        <div class="interactive-area">
+            <div class="canvas-container">
+                <canvas id="cosinerule-canvas"></canvas>
+                <div class="canvas-hint">🖱️ Drag any vertex to reshape the triangle</div>
+            </div>
+            <div class="controls-panel">
+                <h3>🔍 Focus Angle</h3>
+                <div class="btn-row">
+                    <button class="btn btn-sec cr-angle-btn active" data-cr="A">Angle A</button>
+                    <button class="btn btn-sec cr-angle-btn" data-cr="B">Angle B</button>
+                    <button class="btn btn-sec cr-angle-btn" data-cr="C">Angle C</button>
+                </div>
+                <h3>📊 Cosine Rule</h3>
+                <div id="cosine-info" class="info-readout"></div>
+                <div class="btn-row"><button class="btn" id="cosine-reset">Reset</button></div>
+                <div class="key-facts">
+                    <h4>📝 When to Use</h4>
+                    <ul>
+                        <li><strong>SAS</strong> — 2 sides + included angle → find third side</li>
+                        <li><strong>SSS</strong> — 3 sides → find any angle</li>
+                        <li>When angle = 90°, reduces to Pythagoras</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== AREA OF TRIANGLE ========== -->
+    <section id="section-areatriangle" class="section">
+        <div class="section-header">
+            <h2>🔺 Area of a Triangle</h2>
+            <p>Find the area using two sides and the included angle — no need for perpendicular height!</p>
+        </div>
+        <div class="formula-box">
+            <div class="formula">Area = ½ · a · b · sin C</div>
+            <p>where a, b are two sides and C is the <strong>included</strong> angle between them</p>
+        </div>
+        <div class="interactive-area">
+            <div class="canvas-container">
+                <canvas id="areatriangle-canvas"></canvas>
+                <div class="canvas-hint">🖱️ Drag any vertex to reshape the triangle</div>
+            </div>
+            <div class="controls-panel">
+                <h3>📊 Area Values</h3>
+                <div id="area-info" class="info-readout"></div>
+                <h3>⚙️ Options</h3>
+                <label class="toggle"><input type="checkbox" id="area-show-height" checked><span class="toggle-label">Show height construction</span></label>
+                <h3>🔍 Formula Variant</h3>
+                <div class="btn-row">
+                    <button class="btn btn-sec area-formula-btn active" data-af="C">½ab sin C</button>
+                    <button class="btn btn-sec area-formula-btn" data-af="A">½bc sin A</button>
+                    <button class="btn btn-sec area-formula-btn" data-af="B">½ac sin B</button>
+                </div>
+                <div class="btn-row"><button class="btn" id="area-reset">Reset</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ELEVATION & DEPRESSION ========== -->
+    <section id="section-elevation" class="section">
+        <div class="section-header">
+            <h2>🏔️ Angles of Elevation &amp; Depression</h2>
+            <p>Apply trigonometry to real-world situations involving looking up or down from the horizontal.</p>
+        </div>
+        <div class="formula-box dual">
+            <div class="formula-item">
+                <div class="formula">Elevation ↗️</div>
+                <p>Angle <strong>above</strong> the horizontal line of sight</p>
+            </div>
+            <div class="formula-item">
+                <div class="formula">Depression ↘️</div>
+                <p>Angle <strong>below</strong> the horizontal line of sight</p>
+            </div>
+        </div>
+        <div class="interactive-area">
+            <div class="canvas-container">
+                <canvas id="elevation-canvas"></canvas>
+            </div>
+            <div class="controls-panel">
+                <h3>🎬 Scenario</h3>
+                <div class="control-group">
+                    <select id="elev-scenario">
+                        <option value="building">Looking up at a building</option>
+                        <option value="cliff">Looking down from a cliff</option>
+                        <option value="combined">Both elevation &amp; depression</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="elev-angle">Angle: <span id="elev-angle-val">35</span>°</label>
+                    <input type="range" id="elev-angle" min="5" max="80" value="35">
+                </div>
+                <div class="control-group">
+                    <label for="elev-dist">Horizontal distance: <span id="elev-dist-val">50</span> m</label>
+                    <input type="range" id="elev-dist" min="10" max="200" value="50">
+                </div>
+                <h3>📊 Calculations</h3>
+                <div id="elev-info" class="info-readout"></div>
+                <div class="key-facts">
+                    <h4>📝 Key Points</h4>
+                    <ul>
+                        <li>Angles are from the <strong>horizontal</strong>, not vertical</li>
+                        <li>Angle of elevation = Angle of depression (alternate angles, parallel horizontal lines)</li>
+                        <li>Use <strong>tan</strong> for opposite/adjacent problems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BEARINGS ========== -->
+    <section id="section-bearings" class="section">
+        <div class="section-header">
+            <h2>🧭 Bearings</h2>
+            <p>Bearings describe direction as a 3-figure angle measured clockwise from North.</p>
+        </div>
+        <div class="formula-box">
+            <div class="formula">Bearing of B from A</div>
+            <p>Stand at A, face North, turn <strong>clockwise</strong> until you face B. The angle turned is the bearing — always written as 3 digits (e.g. 045°, 210°, 008°).</p>
+        </div>
+        <div class="interactive-area">
+            <div class="canvas-container">
+                <canvas id="bearings-canvas"></canvas>
+                <div class="canvas-hint">🖱️ Drag point <span style="color:#FF7043">A</span> or <span style="color:#66BB6A">B</span> — or use controls</div>
+            </div>
+            <div class="controls-panel">
+                <h3>🎬 Mode</h3>
+                <div class="btn-row">
+                    <button class="btn btn-sec bearing-mode-btn active" data-bm="free">Free Drag</button>
+                    <button class="btn btn-sec bearing-mode-btn" data-bm="set">Set Bearing</button>
+                    <button class="btn btn-sec bearing-mode-btn" data-bm="triangle">Triangle Problem</button>
+                </div>
+
+                <div id="bearing-free-controls">
+                    <h3>📊 Measurements</h3>
+                    <div id="bearing-info" class="info-readout"></div>
+                </div>
+
+                <div id="bearing-set-controls" style="display:none">
+                    <h3>🎯 Set Bearing</h3>
+                    <div class="control-group">
+                        <label for="bearing-input-slider">Bearing = <span id="bearing-input-val">045</span>°</label>
+                        <input type="range" id="bearing-input-slider" min="0" max="359" value="45">
+                    </div>
+                    <div class="control-group">
+                        <label for="bearing-dist-slider">Distance = <span id="bearing-dist-val">100</span> m</label>
+                        <input type="range" id="bearing-dist-slider" min="20" max="300" value="100">
+                    </div>
+                    <h3>📊 Components</h3>
+                    <div id="bearing-set-info" class="info-readout"></div>
+                </div>
+
+                <div id="bearing-tri-controls" style="display:none">
+                    <h3>📐 Triangle Bearing Problem</h3>
+                    <div class="control-group">
+                        <label for="bearing-ab-slider">Bearing A→B = <span id="bearing-ab-val">060</span>°</label>
+                        <input type="range" id="bearing-ab-slider" min="0" max="359" value="60">
+                    </div>
+                    <div class="control-group">
+                        <label for="bearing-ac-slider">Bearing A→C = <span id="bearing-ac-val">140</span>°</label>
+                        <input type="range" id="bearing-ac-slider" min="0" max="359" value="140">
+                    </div>
+                    <div class="control-group">
+                        <label for="bearing-abdist-slider">Distance AB = <span id="bearing-abdist-val">120</span> m</label>
+                        <input type="range" id="bearing-abdist-slider" min="30" max="250" value="120">
+                    </div>
+                    <div class="control-group">
+                        <label for="bearing-acdist-slider">Distance AC = <span id="bearing-acdist-val">90</span> m</label>
+                        <input type="range" id="bearing-acdist-slider" min="30" max="250" value="90">
+                    </div>
+                    <h3>📊 Calculations</h3>
+                    <div id="bearing-tri-info" class="info-readout"></div>
+                </div>
+
+                <div class="btn-row" style="margin-top:12px">
+                    <button class="btn" id="bearing-reset">Reset</button>
+                </div>
+
+                <div class="key-facts">
+                    <h4>📝 Key Rules</h4>
+                    <ul>
+                        <li>Always measured from <strong>North</strong></li>
+                        <li>Always measured <strong>clockwise</strong></li>
+                        <li>Always written as <strong>3 digits</strong> (e.g. 007°, 045°, 270°)</li>
+                        <li><strong>Back bearing</strong> = bearing ± 180°</li>
+                        <li>Use <strong>trig ratios, sine/cosine rules</strong> to solve bearing problems</li>
+                        <li>North lines at different points are <strong>parallel</strong> → alternate / co-interior angles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRACTICE ========== -->
+    <section id="section-practice" class="section">
+        <div class="section-header">
+            <h2>✏️ Practice Problems</h2>
+            <p>Test your skills with randomly generated questions and step-by-step solutions.</p>
+        </div>
+        <div class="practice-bar">
+            <select id="prac-topic">
+                <option value="pythagoras">Pythagoras</option>
+                <option value="trigratios">Trig Ratios</option>
+                <option value="sinerule">Sine Rule</option>
+                <option value="cosinerule">Cosine Rule</option>
+                <option value="area">Area of Triangle</option>
+                <option value="elevation">Elevation / Depression</option>
+                <option value="bearings">Bearings</option>
+                <option value="mixed" selected>Mixed</option>
+            </select>
+            <select id="prac-diff">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+            <button class="btn btn-primary" id="prac-generate">New Problem</button>
+            <div class="score-pill">Score: <strong id="prac-correct">0</strong>/<strong id="prac-total">0</strong>
+                <button class="btn-tiny" id="prac-reset-score" title="Reset score">✕</button>
+            </div>
+        </div>
+        <div id="prac-problem" class="problem-card">
+            <p class="placeholder">Click <strong>New Problem</strong> to begin!</p>
+        </div>
+        <canvas id="practice-canvas" style="display:none"></canvas>
+        <div id="prac-answer-area" class="answer-row" style="display:none">
+            <input type="number" id="prac-input" placeholder="Your answer (to 1 d.p.)" step="any">
+            <button class="btn btn-primary" id="prac-check">Check</button>
+            <button class="btn btn-sec" id="prac-reveal">Show Solution</button>
+        </div>
+        <div id="prac-feedback" class="feedback-box"></div>
+        <div id="prac-solution" class="solution-box" style="display:none"></div>
+    </section>
+
+    <!-- ========== UNIT CIRCLE (BEYOND) ========== -->
+    <section id="section-unitcircle" class="section">
+        <div class="section-header">
+            <span class="beyond-badge">🚀 Beyond O-Level</span>
+            <h2>⭕ The Unit Circle</h2>
+            <p>See how sin, cos, and tan relate to a point travelling around a circle of radius 1.</p>
+        </div>
+        <div class="interactive-area">
+            <div class="canvas-container square">
+                <canvas id="unitcircle-canvas"></canvas>
+                <div class="canvas-hint">🖱️ Drag around the circle or use the slider</div>
+            </div>
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label for="uc-angle">θ = <span id="uc-angle-val">45</span>°</label>
+                    <input type="range" id="uc-angle" min="0" max="360" value="45">
+                </div>
+                <h3>📊 Values</h3>
+                <div id="uc-info" class="info-readout"></div>
+                <h3>Quadrant Signs (ASTC)</h3>
+                <div class="quadrant-grid">
+                    <div class="qcell q2">S<br><small>sin+</small></div>
+                    <div class="qcell q1">A<br><small>all+</small></div>
+                    <div class="qcell q3">T<br><small>tan+</small></div>
+                    <div class="qcell q4">C<br><small>cos+</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRIG GRAPHS (BEYOND) ========== -->
+    <section id="section-trigographs" class="section">
+        <div class="section-header">
+            <span class="beyond-badge">🚀 Beyond O-Level</span>
+            <h2>📈 Trigonometric Graphs</h2>
+            <p>Visualise y = a sin(bx + c) + d and see how each parameter transforms the graph.</p>
+        </div>
+        <div class="interactive-area wide-layout">
+            <div class="canvas-container wide">
+                <canvas id="trigographs-canvas"></canvas>
+            </div>
+            <div class="controls-panel">
+                <h3>Functions</h3>
+                <label class="toggle"><input type="checkbox" id="g-sin" checked><span class="toggle-label" style="color:#FF7043">sin x</span></label>
+                <label class="toggle"><input type="checkbox" id="g-cos"><span class="toggle-label" style="color:#4FC3F7">cos x</span></label>
+                <label class="toggle"><input type="checkbox" id="g-tan"><span class="toggle-label" style="color:#66BB6A">tan x</span></label>
+                <h3>Transformations</h3>
+                <div class="control-group"><label>Amplitude a = <span id="g-a-val">1.0</span></label><input type="range" id="g-a" min="0.2" max="3" value="1" step="0.1"></div>
+                <div class="control-group"><label>Frequency b = <span id="g-b-val">1.0</span></label><input type="range" id="g-b" min="0.5" max="4" value="1" step="0.1"></div>
+                <div class="control-group"><label>Phase c = <span id="g-c-val">0</span>°</label><input type="range" id="g-c" min="-180" max="180" value="0" step="5"></div>
+                <div class="control-group"><label>Vertical d = <span id="g-d-val">0.0</span></label><input type="range" id="g-d" min="-2" max="2" value="0" step="0.1"></div>
+                <div class="formula-box compact"><div class="formula">y = a sin(bx + c) + d</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== IDENTITIES (BEYOND) ========== -->
+    <section id="section-identities" class="section">
+        <div class="section-header">
+            <span class="beyond-badge">🚀 Beyond O-Level</span>
+            <h2>🔗 Trigonometric Identities</h2>
+            <p>Core relationships that hold true for all angle values.</p>
+        </div>
+        <div class="control-group" style="text-align:center;margin-bottom:24px;">
+            <label for="id-angle" style="font-size:1.1em;">θ = <span id="id-angle-val">45</span>°</label>
+            <input type="range" id="id-angle" min="1" max="179" value="45" style="width:320px">
+        </div>
+        <div class="identities-grid">
+            <div class="id-card">
+                <h4>Pythagorean Identity</h4>
+                <div class="formula">sin²θ + cos²θ = 1</div>
+                <canvas id="id-pyth-canvas" width="260" height="200"></canvas>
+                <div id="id-pyth-val" class="id-val"></div>
+            </div>
+            <div class="id-card">
+                <h4>Tangent Quotient</h4>
+                <div class="formula">tan θ = sin θ / cos θ</div>
+                <canvas id="id-tan-canvas" width="260" height="200"></canvas>
+                <div id="id-tan-val" class="id-val"></div>
+            </div>
+            <div class="id-card">
+                <h4>Complementary Angles</h4>
+                <div class="formula">sin θ = cos(90° − θ)</div>
+                <canvas id="id-comp-canvas" width="260" height="200"></canvas>
+                <div id="id-comp-val" class="id-val"></div>
+            </div>
+            <div class="id-card">
+                <h4>Supplementary Angles</h4>
+                <div class="formula">sin θ = sin(180° − θ)</div>
+                <canvas id="id-supp-canvas" width="260" height="200"></canvas>
+                <div id="id-supp-val" class="id-val"></div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
